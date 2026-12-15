@@ -397,6 +397,13 @@
   .music-link small{display:block; color:var(--muted); font-weight:500; margin-top:2px}
   .sheet h2{font-family:"Public Sans",system-ui,sans-serif; font-weight:800}
 
+  .gps-box{background:rgba(255,255,255,.65); border-radius:18px; padding:12px 14px; margin-top:12px;
+    line-height:1.6; color:var(--muted)}
+  .gps-box b{color:#3d5a73}
+  .gps-box a{color:#3f7fb5; font-weight:700}
+  .notif-box{background:rgba(255,255,255,.65); border-radius:18px; padding:14px; margin-top:16px; line-height:1.55; color:var(--muted)}
+  .notif-box p{margin:0 0 10px}
+  .notif-status{font-weight:700; color:#3d5a73}
   /* personal stylist */
   .stylist-photo{border:2px dashed #8fa9bf; border-radius:24px; background:rgba(255,255,255,.55);
     min-height:210px; display:grid; place-items:center; overflow:hidden; text-align:center; padding:14px}
@@ -634,6 +641,13 @@
     <button class="btn ghost" data-alarm-test>Ouvir o som</button>
     <button class="btn" data-close>Pronto</button>
   </div>
+  <div class="notif-box">
+    <p><b>Quer que eu te chame fora da tela também?</b> Com as notificações ligadas, eu aviso do despertador e dos lembretes mesmo com o aplicativo em segundo plano, quando o navegador permitir. Com o aplicativo fechado de verdade, o aviso completo chega na próxima etapa, quando tiver servidor.</p>
+    <p class="notif-status" data-notif-status></p>
+    <div class="btn-row">
+      <button class="btn" data-notif-btn type="button">Ligar notificações</button>
+    </div>
+  </div>
 </section>
 
 <section class="sheet" id="sheetDay" role="dialog" aria-modal="true" aria-label="Meu dia" hidden>
@@ -645,6 +659,12 @@
   <h2 style="margin-top:22px">Água de hoje</h2>
   <p class="sub" data-water-text></p>
   <div data-water></div>
+  <h2 style="margin-top:22px">Onde estou</h2>
+  <p class="sub">Se precisares mostrar onde estás, toca aqui embaixo e permite a localização. Eu só vejo nesse momento, não guardo nem fico te acompanhando.</p>
+  <div class="btn-row">
+    <button class="btn" id="gpsBtn" type="button">Onde estou</button>
+  </div>
+  <div id="gpsResult"></div>
 </section>
 
 <section class="sheet" id="sheetCalendar" role="dialog" aria-modal="true" aria-label="Calendário" hidden>
@@ -683,7 +703,13 @@
   <div class="grab"></div>
   <button class="sheet-close" data-close aria-label="Fechar">✕</button>
   <h2>Lembretes</h2>
-  <p class="sub">Anota aqui pra não esquecer. Eles ficam guardados no teu aparelho e aparecem no sininho da tela inicial.</p>
+  <p class="sub">Anota aqui pra não esquecer. Eles ficam guardados no teu aparelho e aparecem no sininho da tela inicial. Com as notificações ligadas, eu te aviso na hora marcada, com o aplicativo aberto ou em segundo plano quando o navegador permitir.</p>
+  <div class="notif-box" style="margin:0 0 16px">
+    <p class="notif-status" data-notif-status></p>
+    <div class="btn-row">
+      <button class="btn" data-notif-btn type="button">Ligar notificações</button>
+    </div>
+  </div>
   <form id="reminderForm">
     <div class="form-row">
       <input type="text" id="reminderText" placeholder="Lembrar de…" aria-label="Lembrete" required />
@@ -769,9 +795,11 @@
   <div class="stylist-photo" id="stylistPhotoBox">
     <p class="hint"><strong>Foto do teu look</strong>Toca no botão abaixo pra tirar uma foto ou escolher da galeria.</p>
   </div>
-  <input type="file" id="stylistFile" accept="image/*" capture="environment" hidden />
+  <input type="file" id="stylistCamera" accept="image/*" capture="environment" hidden />
+  <input type="file" id="stylistFile" accept="image/*" hidden />
   <div class="btn-row" style="margin-top:12px">
-    <button class="btn" id="stylistPick" type="button">Enviar foto do look</button>
+    <button class="btn" id="stylistTake" type="button">Tirar foto do look</button>
+    <button class="btn ghost" id="stylistPick" type="button">Escolher da galeria</button>
   </div>
   <div class="swatches" id="stylistSwatches" aria-label="Cores predominantes do look"></div>
   <p class="sub" style="margin:12px 0 0">Pra qual ocasião?</p>
@@ -1059,8 +1087,57 @@
     dateStr = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
     $$("[data-date]").forEach(function(el){ el.textContent = dateStr; });
     checkAlarm(d);
+    checkReminderNotifications();
     updateAlarmStatus();
   }
+
+  /* ================= notificações locais ================= */
+  function notifSupported(){ return "Notification" in window; }
+  function updateNotifUI(){
+    var status, btnText = "Ligar notificações", hideBtn = false;
+    if (!notifSupported()){
+      status = "Neste navegador as notificações não abrem, Marcia. Eu continuo te chamando aqui dentro do aplicativo.";
+      hideBtn = true;
+    } else if (Notification.permission === "granted"){
+      status = "Notificações ligadas. Eu te aviso do despertador e dos lembretes.";
+      hideBtn = true;
+    } else if (Notification.permission === "denied"){
+      status = "As notificações estão bloqueadas no navegador. Se mudares de ideia, libera nas configurações do site, no cadeado ao lado do endereço.";
+      hideBtn = true;
+    } else {
+      status = "Ainda não ligaste. Toca no botão e permite quando o tablet perguntar.";
+    }
+    $$("[data-notif-status]").forEach(function(el){ el.textContent = status; });
+    $$("[data-notif-btn]").forEach(function(el){ el.hidden = hideBtn; el.textContent = btnText; });
+  }
+  function notifyLocal(title, body, tag){
+    if (!notifSupported() || Notification.permission !== "granted") return;
+    var opts = { body: body, tag: tag, icon: "icon.svg", badge: "icon.svg",
+                 vibrate: [250, 120, 250], requireInteraction: true, lang: "pt-BR" };
+    if ("serviceWorker" in navigator && navigator.serviceWorker.ready){
+      navigator.serviceWorker.ready.then(function(reg){
+        if (reg && reg.showNotification) reg.showNotification(title, opts);
+        else new Notification(title, opts);
+      }).catch(function(){ try { new Notification(title, opts); } catch(e){} });
+    } else {
+      try { new Notification(title, opts); } catch(e){}
+    }
+  }
+  $$("[data-notif-btn]").forEach(function(el){
+    el.addEventListener("click", function(){
+      if (!notifSupported()){ updateNotifUI(); return; }
+      Notification.requestPermission().then(function(p){
+        updateNotifUI();
+        if (p === "granted"){
+          toast("Notificações ligadas, Marcia. Eu te chamo na hora certa.");
+          notifyLocal("Aurora por aqui, Marcia", "Pronto: agora eu te aviso do despertador e dos lembretes.", "marcia-teste");
+        } else if (p === "denied"){
+          toast("Sem problema, Marcia. Continuo te chamando aqui dentro.");
+        }
+      }).catch(function(){ updateNotifUI(); });
+    });
+  });
+  updateNotifUI();
 
   /* ================= despertador ================= */
   var audioCtx = null, ringInterval = 0, vibInterval = 0;
@@ -1140,6 +1217,7 @@
     }
   }
   function fireAlarm(){
+    notifyLocal("Hora de acordar, Marcia", "Bom dia! São " + nowTime() + ". Levanta devagar, bebe um copo de água.", "marcia-despertador");
     $("#ringTime").textContent = nowTime();
     $("#ring").classList.add("open");
     playMelody();
@@ -1502,6 +1580,10 @@
       toast("Neste navegador o microfone não abre, Marcia — escreve pra mim que eu leio igual");
       inputEl.focus(); return;
     }
+    if (!window.isSecureContext){
+      toast("Pra eu te ouvir, o endereço precisa estar com o cadeado, Marcia. Por enquanto escreve pra mim");
+      inputEl.focus(); return;
+    }
     if (listening){ recog.stop(); return; }
     recog = new SR();
     recog.lang = "pt-BR"; recog.interimResults = true;
@@ -1520,8 +1602,17 @@
       inputEl.value = finalText || interim;
       syncComposer();
     };
-    recog.onerror = function(){
-      toast("Não consegui te ouvir agora, Marcia. Tenta de novo ou escreve pra mim");
+    recog.onerror = function(e){
+      var erro = e && e.error;
+      if (erro === "not-allowed" || erro === "service-not-allowed"){
+        toast("Sem a tua permissão eu não ouço, e tá tudo bem. Se quiseres, toca no microfone de novo e permite quando o tablet perguntar");
+      } else if (erro === "no-speech"){
+        toast("Não ouvi nada, Marcia. Toca no microfone e fala pertinho de mim");
+      } else if (erro === "network"){
+        toast("A internet falhou bem na hora de te ouvir, Marcia. Tenta de novo ou escreve pra mim");
+      } else if (erro !== "aborted"){
+        toast("Não consegui te ouvir agora, Marcia. Tenta de novo ou escreve pra mim");
+      }
     };
     recog.onend = function(){
       listening = false;
@@ -1966,10 +2057,59 @@
       persist(); renderAll();
     });
   }
+  function checkReminderNotifications(){
+    if (!Array.isArray(reminders)) return;
+    var now = new Date(), changed = false;
+    reminders.forEach(function(r){
+      if (r.done || r.notified || !r.date || !r.time) return;
+      var due = new Date(r.date + "T" + r.time + ":00");
+      if (isNaN(due.getTime())) return;
+      var diff = now - due;
+      if (diff >= 0 && diff <= 15 * 60000){
+        r.notified = true; changed = true;
+        notifyLocal("Lembrete da Aurora, Marcia", r.text + " — era pra agora, " + r.time + ".", "marcia-lembrete-" + r.date + "-" + r.time);
+        toast("Lembrete, Marcia: " + r.text);
+      } else if (diff > 15 * 60000){
+        r.notified = true; changed = true;
+      }
+    });
+    if (changed) persist();
+  }
   wireForm("#agendaForm", "#agendaText", "#agendaDate", "#agendaTime", agenda);
   wireForm("#reminderForm", "#reminderText", "#reminderDate", "#reminderTime", reminders);
   $("#agendaDate").value = todayKey();
   $("#reminderDate").value = todayKey();
+
+  /* ---------- onde estou (GPS, só quando ela toca) ---------- */
+  var gpsBtn = $("#gpsBtn");
+  if (gpsBtn) gpsBtn.addEventListener("click", function(){
+    var box = $("#gpsResult");
+    if (!("geolocation" in navigator)){
+      box.innerHTML = '<div class="gps-box">Neste navegador eu não consigo ver a localização, Marcia.</div>';
+      return;
+    }
+    gpsBtn.disabled = true;
+    gpsBtn.textContent = "Procurando onde estás…";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      gpsBtn.disabled = false;
+      gpsBtn.textContent = "Onde estou";
+      var lat = pos.coords.latitude, lng = pos.coords.longitude;
+      var acc = Math.round(pos.coords.accuracy || 0);
+      var link = "https://www.google.com/maps?q=" + lat.toFixed(6) + "," + lng.toFixed(6);
+      box.innerHTML = '<div class="gps-box">Estás aqui, Marcia: <b>' +
+        lat.toFixed(6) + ", " + lng.toFixed(6) + "</b>" +
+        (acc ? " (precisão de uns " + acc + " metros)" : "") +
+        '.<br><a href="' + link + '" target="_blank" rel="noopener">Abrir no mapa</a>' +
+        "<br>Eu não guardei nada: vi só agora, porque tu tocaste.</div>";
+    }, function(err){
+      gpsBtn.disabled = false;
+      gpsBtn.textContent = "Onde estou";
+      var msg = "Não consegui ver onde estás agora, Marcia. Tenta de novo daqui a pouquinho.";
+      if (err && err.code === 1) msg = "Sem a tua permissão eu não vejo, e tá tudo bem. Se quiseres, toca de novo e permite a localização quando o tablet perguntar.";
+      else if (err && err.code === 3) msg = "Demorou demais pra achar o sinal, Marcia. Chega perto de uma janela e tenta de novo.";
+      box.innerHTML = '<div class="gps-box">' + msg + "</div>";
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  });
 
   /* ---------- calendário ---------- */
   var calCursor = new Date(); calCursor.setDate(1);
@@ -2614,8 +2754,9 @@
         '<span>' + c.name + '<br>' + c.pct + '%</span></div>';
     }).join("");
   }
+  $("#stylistTake").addEventListener("click", function(){ $("#stylistCamera").click(); });
   $("#stylistPick").addEventListener("click", function(){ $("#stylistFile").click(); });
-  $("#stylistFile").addEventListener("change", function(e){
+  function handleStylistPhoto(e){
     var file = e.target.files && e.target.files[0];
     if (!file) return;
     var reader = new FileReader();
@@ -2641,7 +2782,9 @@
     };
     reader.readAsDataURL(file);
     e.target.value = "";
-  });
+  }
+  $("#stylistCamera").addEventListener("change", handleStylistPhoto);
+  $("#stylistFile").addEventListener("change", handleStylistPhoto);
   $$("#occasionChips button").forEach(function(btn){
     btn.addEventListener("click", function(){
       $$("#occasionChips button").forEach(function(b){ b.classList.remove("sel"); });
