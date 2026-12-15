@@ -427,6 +427,39 @@
   .look-item small{display:block; color:var(--muted); font-weight:700; margin-top:6px; line-height:1.35}
   .look-item button{border:0; background:none; color:#5b93c4; font-weight:800; padding:4px 0 0; min-height:32px}
 
+  /* saúde, finanças e mercado */
+  .summary-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0}
+  .summary-card{background:linear-gradient(150deg,#bcd2e4,#aec7dc); border-radius:20px; padding:14px;
+    box-shadow:var(--soft); min-width:0}
+  .summary-card.mint{background:linear-gradient(150deg,#b3dedb,#9fd3d2)}
+  .summary-card.lilac{background:linear-gradient(150deg,#cdc2e8,#beb2de)}
+  .summary-card span{display:block; color:#3d5a73; font-size:.82rem; font-weight:800; line-height:1.3}
+  .summary-card strong{display:block; color:#22303c; font-size:1.28rem; line-height:1.25; margin-top:3px;
+    overflow-wrap:break-word; font-variant-numeric:tabular-nums}
+  .summary-card small{display:block; color:#3d5a73; line-height:1.4; margin-top:3px}
+  .health-section{margin-top:26px}
+  .health-section:first-of-type{margin-top:18px}
+  .form-row input[type="number"]{flex:1 1 110px}
+  .form-row select{flex:1 1 150px}
+  .item-list .meta{display:block; color:var(--muted); font-size:.82rem; font-weight:600; margin-top:2px}
+  .item-list .amount{font-weight:800; color:#3d5a73; flex:none; font-variant-numeric:tabular-nums}
+  .item-list li.overdue{outline:2px solid #d99aab; outline-offset:-2px}
+  .item-list li.overdue .when{color:#9c4258}
+  .quick-items{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 4px}
+  .quick-items button{border:0; border-radius:999px; padding:9px 14px; font-weight:700; min-height:42px;
+    background:#fff; color:#3d5a73; box-shadow:0 4px 10px rgba(70,95,120,.15)}
+  .soft-note{background:rgba(255,255,255,.65); border-radius:18px; padding:12px 14px; line-height:1.55;
+    color:#3d5a73; font-size:.92rem; margin:12px 0}
+  .breath-entry{display:flex; align-items:center; gap:14px; background:linear-gradient(150deg,#b3dedb,#9fd3d2);
+    border-radius:22px; padding:16px; box-shadow:var(--soft)}
+  .breath-entry svg{width:48px; height:48px; color:#fff; flex:none; filter:drop-shadow(0 4px 5px rgba(70,95,120,.35))}
+  .breath-entry .txt{flex:1; min-width:0; line-height:1.45}
+  .breath-entry strong{display:block; color:#22303c; margin-bottom:2px}
+  @media (max-width:380px){
+    .summary-grid{grid-template-columns:1fr}
+    .breath-entry{align-items:flex-start; flex-wrap:wrap}
+  }
+
 </style>
 </head>
 <body>
@@ -511,13 +544,21 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none" opacity=".95"/><circle cx="8.6" cy="10" r="1.15" fill="#8d7fc0" stroke="none"/><circle cx="15.4" cy="10" r="1.15" fill="#8d7fc0" stroke="none"/><path d="M7.6 14.2c1.2 1.9 2.8 2.8 4.4 2.8s3.2-.9 4.4-2.8" stroke="#8d7fc0"/></svg>
         Humor
       </button>
-      <button class="tile mint" data-open-sheet="sheetBreath">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v7M12 10c-1.8 0-2.6 1.2-3.4 3C7.7 15 6.4 15.6 5.2 16.4 4 17.2 3.6 18.6 4 20c.3 1.1 1.4 1.7 2.7 1.5 1.6-.3 3-1.3 3.9-2.7.7-1.1 1-2.4 1.4-3.8M12 10c1.8 0 2.6 1.2 3.4 3 .9 2 2.2 2.6 3.4 3.4 1.2.8 1.6 2.2 1.2 3.6-.3 1.1-1.4 1.7-2.7 1.5-1.6-.3-3-1.3-3.9-2.7-.7-1.1-1-2.4-1.4-3.8"/></svg>
-        Respirar
-      </button>
       <button class="tile blue" data-open-sheet="sheetStylist">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.2a2.1 2.1 0 1 1 2.1-2.1c0 1.2-2.1 1.4-2.1 2.9v1.2" fill="none"/><path d="M12 9.2 3.4 16.2a1.6 1.6 0 0 0 1 2.8h15.2a1.6 1.6 0 0 0 1-2.8L12 9.2Z" fill="currentColor" stroke="none" opacity=".95"/></svg>
         Personal stylist
+      </button>
+      <button class="tile mint" data-open-sheet="sheetHealth">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7S3.8 15.5 3.8 9.7A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.2 3.1c0 5.8-8.2 11-8.2 11Z" fill="currentColor" stroke="none" opacity=".95"/><path d="M5.8 12h3l1.5-2.8 2.2 5 1.6-2.2h4.1" stroke="#6fa8a6"/></svg>
+        Saúde
+      </button>
+      <button class="tile lilac" data-open-sheet="sheetFinance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z" fill="currentColor" stroke="none" opacity=".95"/><path d="M4 9h13.5a2.5 2.5 0 0 1 0 5H15a2.5 2.5 0 0 1 0-5" fill="#beb2de"/><circle cx="16.6" cy="11.5" r="1.15" fill="#fff" stroke="none"/></svg>
+        Finanças
+      </button>
+      <button class="tile blue" data-open-sheet="sheetMarket">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L21.8 8H6" fill="none"/><circle cx="9.5" cy="20.2" r="1.5" fill="currentColor" stroke="none"/><circle cx="17.8" cy="20.2" r="1.5" fill="currentColor" stroke="none"/><path d="m10 11 1.7 1.7L15.4 9" stroke="#7e9ab2"/></svg>
+        Lista de supermercado
       </button>
     </nav>
 
@@ -602,21 +643,6 @@
   <p class="sub" data-water-text></p>
   <div data-water></div>
 </section>
-
-<section class="sheet" id="sheetBreath" role="dialog" aria-modal="true" aria-label="Respirar" hidden>
-  <div class="grab"></div>
-  <button class="sheet-close" data-close aria-label="Fechar">✕</button>
-  <h2>Respira comigo</h2>
-  <p class="sub">Um minutinho só pra ti, Marcia. Segue o círculo.</p>
-  <div class="breath-wrap">
-    <div class="breath-circle" id="breathCircle">Pronta?</div>
-    <div class="btn-row" style="justify-content:center">
-      <button class="btn" id="breathBtn">Começar</button>
-    </div>
-    <p class="sub" id="breathCount" style="margin:0"></p>
-  </div>
-</section>
-
 
 <section class="sheet" id="sheetCalendar" role="dialog" aria-modal="true" aria-label="Calendário" hidden>
   <div class="grab"></div>
@@ -768,6 +794,158 @@
   <div id="lookHistory"></div>
 </section>
 
+<section class="sheet" id="sheetHealth" role="dialog" aria-modal="true" aria-label="Saúde" hidden>
+  <div class="grab"></div>
+  <button class="sheet-close" data-close aria-label="Fechar">✕</button>
+  <h2>Saúde</h2>
+  <p class="sub">Teu cuidado de todo dia, Marcia, guardado aqui no teu aparelho.</p>
+
+  <div class="health-section">
+    <h2>Respirar</h2>
+    <p class="sub">Um minutinho pra acalmar a cabeça e o corpo.</p>
+    <div class="breath-wrap">
+      <div class="breath-circle" id="breathCircle">Pronta?</div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn" id="breathBtn" type="button">Começar</button>
+      </div>
+      <p class="sub" id="breathCount" style="margin:0"></p>
+    </div>
+  </div>
+
+  <div class="health-section">
+    <h2>Água de hoje</h2>
+    <p class="sub" data-water-text></p>
+    <div data-water></div>
+    <form id="waterGoalForm" style="margin-top:12px">
+      <div class="form-row">
+        <input type="number" id="waterGoal" min="1" max="16" step="1" inputmode="numeric" placeholder="Meta de copos" aria-label="Meta de copos de água por dia" />
+        <button class="btn ghost" type="submit">Guardar meta</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="health-section">
+    <h2>Remédios</h2>
+    <p class="sub">Anota o remédio e o horário. Todo dia tu marcas quando tomar.</p>
+    <form id="medicineForm">
+      <div class="form-row">
+        <input type="text" id="medicineName" placeholder="Nome do remédio…" aria-label="Nome do remédio" required />
+        <input type="time" id="medicineTime" aria-label="Horário do remédio" required />
+        <button class="btn" type="submit">Anotar</button>
+      </div>
+    </form>
+    <div id="medicineList"></div>
+  </div>
+
+  <div class="health-section">
+    <h2>Consultas</h2>
+    <p class="sub">Data, médico e local, pra tu não perderes nenhuma.</p>
+    <form id="appointmentForm">
+      <div class="form-row">
+        <input type="text" id="appointmentDoctor" placeholder="Médico ou especialidade…" aria-label="Médico ou especialidade" required />
+        <input type="text" id="appointmentPlace" placeholder="Local…" aria-label="Local da consulta" />
+      </div>
+      <div class="form-row">
+        <input type="date" id="appointmentDate" aria-label="Data da consulta" required />
+        <input type="time" id="appointmentTime" aria-label="Hora da consulta" />
+        <button class="btn" type="submit">Anotar</button>
+      </div>
+    </form>
+    <div id="appointmentList"></div>
+  </div>
+
+  <div class="health-section">
+    <h2>Ciclo menstrual</h2>
+    <p class="sub">Anota o primeiro dia do último ciclo e a duração média. Eu estimo a próxima data pra ti.</p>
+    <form id="cycleForm">
+      <div class="form-row">
+        <input type="date" id="cycleLast" aria-label="Primeiro dia do último ciclo" required />
+        <input type="number" id="cycleLength" min="15" max="60" step="1" value="28" inputmode="numeric" aria-label="Duração média do ciclo em dias" />
+        <button class="btn" type="submit">Guardar</button>
+      </div>
+    </form>
+    <div id="cycleForecast"></div>
+    <p class="soft-note">É só uma estimativa, Marcia: o ciclo pode variar. Não uses como método contraceptivo nem como diagnóstico. Se algo te preocupar, conversa com tua médica.</p>
+  </div>
+</section>
+
+<section class="sheet" id="sheetFinance" role="dialog" aria-modal="true" aria-label="Finanças" hidden>
+  <div class="grab"></div>
+  <button class="sheet-close" data-close aria-label="Fechar">✕</button>
+  <h2>Finanças</h2>
+  <p class="sub">Teus gastos e contas, simples e só no teu aparelho. Sem conexão com banco.</p>
+  <div class="summary-grid">
+    <div class="summary-card mint"><span>Gastos de hoje</span><strong id="financeToday">R$ 0,00</strong><small id="financeTodayCount"></small></div>
+    <div class="summary-card"><span>Gastos do mês</span><strong id="financeMonth">R$ 0,00</strong><small id="financeMonthCount"></small></div>
+  </div>
+
+  <div class="health-section">
+    <h2>Anotar gasto</h2>
+    <form id="expenseForm">
+      <div class="form-row">
+        <input type="text" id="expenseDescription" placeholder="Com o que gastaste?…" aria-label="Descrição do gasto" required />
+        <input type="number" id="expenseValue" min="0.01" step="0.01" inputmode="decimal" placeholder="Valor (R$)" aria-label="Valor do gasto em reais" required />
+      </div>
+      <div class="form-row">
+        <select id="expenseCategory" aria-label="Categoria do gasto">
+          <option>Mercado</option><option>Alimentação</option><option>Transporte</option>
+          <option>Casa</option><option>Saúde</option><option>Estudos</option>
+          <option>Lazer</option><option>Outros</option>
+        </select>
+        <input type="date" id="expenseDate" aria-label="Data do gasto" required />
+        <button class="btn" type="submit">Anotar</button>
+      </div>
+    </form>
+    <div id="expenseList"></div>
+  </div>
+
+  <div class="health-section">
+    <h2>Contas a pagar</h2>
+    <p class="sub">Anota o vencimento e marca quando pagares.</p>
+    <form id="billForm">
+      <div class="form-row">
+        <input type="text" id="billDescription" placeholder="Conta…" aria-label="Descrição da conta" required />
+        <input type="number" id="billValue" min="0.01" step="0.01" inputmode="decimal" placeholder="Valor (R$)" aria-label="Valor da conta em reais" required />
+      </div>
+      <div class="form-row">
+        <input type="date" id="billDue" aria-label="Vencimento da conta" required />
+        <button class="btn" type="submit">Anotar</button>
+      </div>
+    </form>
+    <div id="billList"></div>
+  </div>
+</section>
+
+<section class="sheet" id="sheetMarket" role="dialog" aria-modal="true" aria-label="Lista de supermercado" hidden>
+  <div class="grab"></div>
+  <button class="sheet-close" data-close aria-label="Fechar">✕</button>
+  <h2>Lista de supermercado</h2>
+  <p class="sub">As compras da casa, Marcia. Marca o que já pegaste e limpa a lista no fim.</p>
+  <form id="marketForm">
+    <div class="form-row">
+      <input type="text" id="marketItem" placeholder="Item…" aria-label="Item da lista" required />
+      <input type="text" id="marketQuantity" placeholder="Qtd. (ex.: 2 kg)" aria-label="Quantidade" />
+    </div>
+    <div class="form-row">
+      <select id="marketCategory" aria-label="Categoria do item">
+        <option value="hortifruti">Hortifruti</option>
+        <option value="carnes">Carnes</option>
+        <option value="limpeza">Limpeza</option>
+        <option value="higiene">Higiene</option>
+        <option value="outros" selected>Outros</option>
+      </select>
+      <button class="btn" type="submit">Adicionar</button>
+    </div>
+  </form>
+  <h2 style="margin-top:22px">Frequentes</h2>
+  <p class="sub">Toca pra adicionar rapidinho.</p>
+  <div class="quick-items" id="marketQuick"></div>
+  <div id="marketList"></div>
+  <div class="btn-row" style="margin-top:14px">
+    <button class="btn ghost" id="marketClearBought" type="button">Limpar comprados</button>
+  </div>
+</section>
+
 <section class="sheet" id="sheetSettings" role="dialog" aria-modal="true" aria-label="Ajustes" hidden>
   <div class="grab"></div>
   <button class="sheet-close" data-close aria-label="Fechar">✕</button>
@@ -805,7 +983,7 @@
 
   var state = {
     alarm: { time: "07:00", on: false, snoozeUntil: 0, lastFired: "" },
-    tasks: [], water: 0, mood: null, tts: false,
+    tasks: [], water: 0, waterDate: "", waterGoal: 8, mood: null, tts: false,
     step: "wake", profile: { wake: null, routine: "", care: "" },
     fallbackIx: 0, phraseIx: 0
   };
@@ -816,15 +994,32 @@
       if (savedState.alarm) state.alarm = Object.assign(state.alarm, savedState.alarm);
       if (Array.isArray(savedState.tasks)) state.tasks = savedState.tasks;
       if (typeof savedState.water === "number") state.water = savedState.water;
+      if (typeof savedState.waterDate === "string") state.waterDate = savedState.waterDate;
+      if (typeof savedState.waterGoal === "number") state.waterGoal = Math.max(1, Math.min(16, Math.round(savedState.waterGoal)));
       if ("mood" in savedState) state.mood = savedState.mood;
       if (typeof savedState.tts === "boolean") state.tts = savedState.tts;
       if (savedState.profile) state.profile = Object.assign(state.profile, savedState.profile);
       if (savedState.step) state.step = savedState.step;
     }
   } catch(e) {}
+  function waterTodayKey(){
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth() < 9 ? "0" : "") + (d.getMonth() + 1) + "-" + (d.getDate() < 10 ? "0" : "") + d.getDate();
+  }
+  if (state.waterDate !== waterTodayKey()){
+    state.water = 0;
+    state.waterDate = waterTodayKey();
+  }
+  state.water = Math.max(0, Math.min(state.waterGoal, Math.round(state.water || 0)));
   setInterval(function(){
+    if (state.waterDate !== waterTodayKey()){
+      state.water = 0;
+      state.waterDate = waterTodayKey();
+      renderWater();
+    }
     try { localStorage.setItem("marcia.estado.v1", JSON.stringify({
       alarm: state.alarm, tasks: state.tasks, water: state.water,
+      waterDate: state.waterDate, waterGoal: state.waterGoal,
       mood: state.mood, tts: state.tts, profile: state.profile, step: state.step
     })); } catch(e) {}
   }, 2000);
@@ -1065,15 +1260,28 @@
   });
 
   function setWater(n){
-    state.water = Math.max(0, Math.min(8, n));
+    if (state.waterDate !== waterTodayKey()){
+      state.water = 0;
+      state.waterDate = waterTodayKey();
+    }
+    state.water = Math.max(0, Math.min(state.waterGoal, Math.round(n)));
     renderWater();
   }
+  window.__marciaWater = {
+    goal: function(){ return state.waterGoal; },
+    setGoal: function(n){
+      state.waterGoal = Math.max(1, Math.min(16, Math.round(Number(n) || 8)));
+      state.water = Math.min(state.water, state.waterGoal);
+      renderWater();
+      return state.waterGoal;
+    }
+  };
   function renderWater(){
     $$("[data-water]").forEach(function(box){
       box.innerHTML = "";
       var row = document.createElement("div"); row.className = "water-row";
       var glasses = document.createElement("div"); glasses.className = "glasses";
-      for (var i = 0; i < 8; i++){
+      for (var i = 0; i < state.waterGoal; i++){
         var g = document.createElement("span");
         g.className = "glass" + (i < state.water ? " full" : "");
         glasses.appendChild(g);
@@ -1087,9 +1295,9 @@
       row.appendChild(glasses); row.appendChild(stepper);
       box.appendChild(row);
     });
-    var text = state.water === 0 ? "Nenhum copo ainda. Começa com um, vai." :
-      state.water >= 8 ? "Oito copos, Marcia. Meta do dia batida, parabéns." :
-      state.water + " de 8 copos. Vai no teu ritmo, sem forçar.";
+    var text = state.water === 0 ? "Nenhum copo ainda. Começa com um, vai. Meta: " + state.waterGoal + " copos." :
+      state.water >= state.waterGoal ? state.waterGoal + " copos, Marcia. Meta do dia batida, parabéns." :
+      state.water + " de " + state.waterGoal + " copos. Vai no teu ritmo, sem forçar.";
     $$("[data-water-text]").forEach(function(el){ el.textContent = text; });
   }
 
@@ -1113,7 +1321,7 @@
       }
     });
     if (!keepBack) $("#sheetBack").classList.remove("open");
-    if (openSheetId === "sheetBreath") stopBreath();
+    if (openSheetId === "sheetHealth") stopBreath();
     openSheetId = null;
   }
   $("#sheetBack").addEventListener("click", function(){ closeSheets(); });
@@ -1249,7 +1457,7 @@
     return [
       { label: "Despertar", sheet: "sheetAlarm" },
       { label: "Meu dia", sheet: "sheetDay" },
-      { label: "Respirar", sheet: "sheetBreath" },
+      { label: "Respirar", sheet: "sheetHealth" },
       { label: "Um recado pra mim", send: "Me conta um recado bonito" },
       { label: "Organiza meu dia", send: "Me ajuda a organizar o dia" },
       { label: "Estudos", fn: function(){ window.__marciaOpenSheet("sheetStudy"); } },
@@ -1499,21 +1707,21 @@
     if (/agua/.test(t)){
       if (/(bebi|tomei|ja foi)/.test(t)){
         setWater(state.water + 1);
-        botSay(state.water >= 8 ? "Oito copos, Marcia! Meta do dia batida. Tô orgulhosa de ti."
-          : "Muito bem, Marcia. Já vão " + state.water + " de 8 copos hoje.");
+        botSay(state.water >= state.waterGoal ? state.waterGoal + " copos, Marcia! Meta do dia batida. Tô orgulhosa de ti."
+          : "Muito bem, Marcia. Já vão " + state.water + " de " + state.waterGoal + " copos hoje.");
       } else {
-        botSay("Hoje tu já bebeste " + state.water + " de 8 copos, Marcia. Quer que eu conte mais um? É só falar “bebi água”.");
+        botSay("Hoje tu já bebeste " + state.water + " de " + state.waterGoal + " copos, Marcia. Quer que eu conte mais um? É só falar “bebi água”.");
       }
       return;
     }
     if (/respir/.test(t)){
       botSay("Vamos respirar juntas, Marcia. Segue o círculo, sem pressa.");
-      openSheet("sheetBreath"); return;
+      openSheet("sheetHealth"); return;
     }
     if (/(triste|ansiosa|estressada|cansada|mal|chorando|preocupada)/.test(t)){
       botSay("Vem cá, Marcia. Senta um pouquinho, solta os ombros. Tu não precisas resolver tudo agora — e não estás sozinha, eu tô aqui contigo.\n\nQuer respirar um minuto comigo, ou preferes me contar o que aconteceu?");
       setChips([
-        { label: "Respirar comigo", sheet: "sheetBreath" },
+        { label: "Respirar comigo", sheet: "sheetHealth" },
         { label: "Um recado bonito", send: "Me conta um recado bonito" },
         { label: "Só conversar", send: "Só quero conversar um pouco" }
       ]);
@@ -1644,7 +1852,7 @@
     el.addEventListener("click", function(){ openSheet(el.getAttribute("data-open-sheet")); });
   });
   /* se a tela de respirar fechar, para o exercício */
-  var breathSheet = $("#sheetBreath");
+  var breathSheet = $("#sheetHealth");
   if (breathSheet && window.MutationObserver){
     new MutationObserver(function(){
       if (!breathSheet.classList.contains("open")){
@@ -1921,13 +2129,379 @@
     saveStudy(); renderStudy();
   });
 
+  /* ---------- saúde, finanças e mercado ---------- */
+  function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function parseDateKey(key){
+    var p = String(key || "").split("-");
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return (d.getFullYear() === +p[0] && d.getMonth() === +p[1] - 1 && d.getDate() === +p[2]) ? d : null;
+  }
+  function money(value){
+    return Number(value || 0).toLocaleString("pt-BR", { style:"currency", currency:"BRL" });
+  }
+  function checkButton(done, label, onClick){
+    var b = document.createElement("button");
+    b.className = "task-check";
+    b.setAttribute("aria-label", label);
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  function deleteButton(label, onClick){
+    var b = document.createElement("button");
+    b.className = "task-del"; b.textContent = "✕";
+    b.setAttribute("aria-label", label);
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  function emptyList(box, text){
+    var p = document.createElement("p"); p.className = "empty"; p.textContent = text;
+    box.appendChild(p);
+  }
+  function textSpan(className, text){
+    var s = document.createElement("span"); s.className = className; s.textContent = text; return s;
+  }
+
+  var health = load("marcia.saude.v1", null);
+  if (!health || typeof health !== "object") health = {};
+  if (!Array.isArray(health.medicines)) health.medicines = [];
+  if (!Array.isArray(health.appointments)) health.appointments = [];
+  if (!health.cycle || typeof health.cycle !== "object") health.cycle = {};
+  if (typeof health.cycle.last !== "string") health.cycle.last = "";
+  health.cycle.length = Math.max(15, Math.min(60, Math.round(Number(health.cycle.length) || 28)));
+  function saveHealth(){ save("marcia.saude.v1", health); }
+
+  function renderHealth(){
+    if (window.__marciaWater && document.activeElement !== $("#waterGoal"))
+      $("#waterGoal").value = window.__marciaWater.goal();
+
+    var medBox = $("#medicineList"); medBox.innerHTML = "";
+    health.medicines.sort(function(a,b){ return (a.time + a.name).localeCompare(b.time + b.name); });
+    if (!health.medicines.length){
+      emptyList(medBox, "Nenhum remédio anotado. Se tomas algum todo dia, anota aqui em cima.");
+    } else {
+      var medUl = document.createElement("ul"); medUl.className = "item-list";
+      health.medicines.forEach(function(med){
+        var taken = med.takenDate === todayKey();
+        var li = document.createElement("li"); if (taken) li.className = "done";
+        li.appendChild(checkButton(taken, (taken ? "Desmarcar " : "Marcar como tomado ") + med.name, function(){
+          med.takenDate = taken ? "" : todayKey(); saveHealth(); renderHealth();
+        }));
+        li.appendChild(textSpan("when", med.time || "sem hora"));
+        var t = textSpan("t", med.name);
+        var meta = document.createElement("span"); meta.className = "meta";
+        meta.textContent = taken ? "Tomado hoje" : "Ainda não marcado hoje";
+        t.appendChild(meta); li.appendChild(t);
+        li.appendChild(deleteButton("Apagar " + med.name, function(){
+          health.medicines = health.medicines.filter(function(x){ return x.id !== med.id; });
+          saveHealth(); renderHealth();
+        }));
+        medUl.appendChild(li);
+      });
+      medBox.appendChild(medUl);
+    }
+
+    var apptBox = $("#appointmentList"); apptBox.innerHTML = "";
+    health.appointments.sort(function(a,b){
+      return (a.date + " " + (a.time || "99:99")).localeCompare(b.date + " " + (b.time || "99:99"));
+    });
+    if (!health.appointments.length){
+      emptyList(apptBox, "Nenhuma consulta anotada por enquanto.");
+    } else {
+      var apptUl = document.createElement("ul"); apptUl.className = "item-list";
+      health.appointments.forEach(function(appt){
+        var li = document.createElement("li");
+        if (appt.date < todayKey()) li.className = "done";
+        li.appendChild(textSpan("when", fmtDate(appt.date) + (appt.time ? " · " + appt.time : "")));
+        var t = textSpan("t", appt.doctor);
+        var meta = document.createElement("span"); meta.className = "meta";
+        meta.textContent = appt.place || "Local não anotado";
+        t.appendChild(meta); li.appendChild(t);
+        li.appendChild(deleteButton("Apagar consulta com " + appt.doctor, function(){
+          health.appointments = health.appointments.filter(function(x){ return x.id !== appt.id; });
+          saveHealth(); renderHealth();
+        }));
+        apptUl.appendChild(li);
+      });
+      apptBox.appendChild(apptUl);
+    }
+
+    if (document.activeElement !== $("#cycleLast")) $("#cycleLast").value = health.cycle.last || "";
+    if (document.activeElement !== $("#cycleLength")) $("#cycleLength").value = health.cycle.length;
+    var forecast = $("#cycleForecast"); forecast.innerHTML = "";
+    var last = parseDateKey(health.cycle.last);
+    if (!last){
+      emptyList(forecast, "Quando anotares o último ciclo, eu estimo a próxima data aqui.");
+    } else {
+      var next = new Date(last.getFullYear(), last.getMonth(), last.getDate() + health.cycle.length);
+      var today = parseDateKey(todayKey());
+      while (next < today) next.setDate(next.getDate() + health.cycle.length);
+      var days = Math.round((next - today) / 86400000);
+      var grid = document.createElement("div"); grid.className = "summary-grid";
+      var card = document.createElement("div"); card.className = "summary-card lilac";
+      var label = document.createElement("span"); label.textContent = "Próximo ciclo estimado";
+      var strong = document.createElement("strong");
+      strong.textContent = next.toLocaleDateString("pt-BR", { day:"numeric", month:"long" });
+      var small = document.createElement("small");
+      small.textContent = days === 0 ? "Pode começar hoje." :
+        days === 1 ? "Falta 1 dia, pela estimativa." : "Faltam " + days + " dias, pela estimativa.";
+      card.appendChild(label); card.appendChild(strong); card.appendChild(small);
+      var card2 = document.createElement("div"); card2.className = "summary-card mint";
+      var label2 = document.createElement("span"); label2.textContent = "Último ciclo anotado";
+      var strong2 = document.createElement("strong");
+      strong2.textContent = last.toLocaleDateString("pt-BR", { day:"numeric", month:"long" });
+      var small2 = document.createElement("small");
+      small2.textContent = "Ciclo médio de " + health.cycle.length + " dias.";
+      card2.appendChild(label2); card2.appendChild(strong2); card2.appendChild(small2);
+      grid.appendChild(card); grid.appendChild(card2); forecast.appendChild(grid);
+    }
+  }
+  $("#waterGoalForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (window.__marciaWater) $("#waterGoal").value = window.__marciaWater.setGoal($("#waterGoal").value);
+  });
+  $("#medicineForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = $("#medicineName").value.trim();
+    if (!name || !$("#medicineTime").value) return;
+    health.medicines.push({ id:newId(), name:name.charAt(0).toUpperCase() + name.slice(1),
+      time:$("#medicineTime").value, takenDate:"" });
+    $("#medicineName").value = ""; $("#medicineTime").value = "";
+    saveHealth(); renderHealth();
+  });
+  $("#appointmentForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var doctor = $("#appointmentDoctor").value.trim();
+    if (!doctor || !$("#appointmentDate").value) return;
+    health.appointments.push({ id:newId(), doctor:doctor.charAt(0).toUpperCase() + doctor.slice(1),
+      place:$("#appointmentPlace").value.trim(), date:$("#appointmentDate").value,
+      time:$("#appointmentTime").value || "" });
+    $("#appointmentDoctor").value = ""; $("#appointmentPlace").value = ""; $("#appointmentTime").value = "";
+    saveHealth(); renderHealth();
+  });
+  $("#cycleForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!parseDateKey($("#cycleLast").value)) return;
+    health.cycle.last = $("#cycleLast").value;
+    health.cycle.length = Math.max(15, Math.min(60, Math.round(Number($("#cycleLength").value) || 28)));
+    saveHealth(); renderHealth();
+  });
+  $("#appointmentDate").value = todayKey();
+  $("#cycleLast").max = todayKey();
+
+  var finance = load("marcia.financas.v1", null);
+  if (!finance || typeof finance !== "object") finance = {};
+  if (!Array.isArray(finance.expenses)) finance.expenses = [];
+  if (!Array.isArray(finance.bills)) finance.bills = [];
+  function saveFinance(){ save("marcia.financas.v1", finance); }
+  function renderFinance(){
+    var tk = todayKey(), month = tk.slice(0, 7);
+    var todayTotal = 0, monthTotal = 0, todayCount = 0, monthCount = 0;
+    finance.expenses.forEach(function(x){
+      var value = Number(x.value) || 0;
+      if (x.date === tk){ todayTotal += value; todayCount++; }
+      if (String(x.date || "").slice(0, 7) === month){ monthTotal += value; monthCount++; }
+    });
+    $("#financeToday").textContent = money(todayTotal);
+    $("#financeMonth").textContent = money(monthTotal);
+    $("#financeTodayCount").textContent = todayCount === 1 ? "1 gasto anotado" : todayCount + " gastos anotados";
+    $("#financeMonthCount").textContent = monthCount === 1 ? "1 gasto no mês" : monthCount + " gastos no mês";
+
+    var expenseBox = $("#expenseList"); expenseBox.innerHTML = "";
+    finance.expenses.sort(function(a,b){
+      return (b.date + " " + (b.created || "")).localeCompare(a.date + " " + (a.created || ""));
+    });
+    if (!finance.expenses.length){
+      emptyList(expenseBox, "Nenhum gasto anotado ainda. Começa pelo de hoje, Marcia.");
+    } else {
+      var expenseUl = document.createElement("ul"); expenseUl.className = "item-list";
+      finance.expenses.forEach(function(expense){
+        var li = document.createElement("li");
+        li.appendChild(textSpan("when", fmtDate(expense.date)));
+        var t = textSpan("t", expense.description);
+        var meta = document.createElement("span"); meta.className = "meta";
+        meta.textContent = expense.category || "Outros";
+        t.appendChild(meta); li.appendChild(t);
+        li.appendChild(textSpan("amount", money(expense.value)));
+        li.appendChild(deleteButton("Apagar gasto " + expense.description, function(){
+          finance.expenses = finance.expenses.filter(function(x){ return x.id !== expense.id; });
+          saveFinance(); renderFinance();
+        }));
+        expenseUl.appendChild(li);
+      });
+      expenseBox.appendChild(expenseUl);
+    }
+
+    var billBox = $("#billList"); billBox.innerHTML = "";
+    finance.bills.sort(function(a,b){
+      if (!!a.paid !== !!b.paid) return a.paid ? 1 : -1;
+      return String(a.due).localeCompare(String(b.due));
+    });
+    if (!finance.bills.length){
+      emptyList(billBox, "Nenhuma conta anotada. Que alívio, Marcia.");
+    } else {
+      var billUl = document.createElement("ul"); billUl.className = "item-list";
+      finance.bills.forEach(function(bill){
+        var overdue = !bill.paid && bill.due < tk;
+        var li = document.createElement("li");
+        if (bill.paid) li.className = "done";
+        if (overdue) li.className = "overdue";
+        li.appendChild(checkButton(!!bill.paid, (bill.paid ? "Desmarcar conta paga " : "Marcar como paga ") + bill.description, function(){
+          bill.paid = !bill.paid; saveFinance(); renderFinance();
+        }));
+        li.appendChild(textSpan("when", fmtDate(bill.due)));
+        var t = textSpan("t", bill.description);
+        var meta = document.createElement("span"); meta.className = "meta";
+        meta.textContent = bill.paid ? "Paga" : overdue ? "Vencida" : bill.due === tk ? "Vence hoje" : "A vencer";
+        t.appendChild(meta); li.appendChild(t);
+        li.appendChild(textSpan("amount", money(bill.value)));
+        li.appendChild(deleteButton("Apagar conta " + bill.description, function(){
+          finance.bills = finance.bills.filter(function(x){ return x.id !== bill.id; });
+          saveFinance(); renderFinance();
+        }));
+        billUl.appendChild(li);
+      });
+      billBox.appendChild(billUl);
+    }
+  }
+  $("#expenseForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var description = $("#expenseDescription").value.trim();
+    var value = Number(String($("#expenseValue").value).replace(",", "."));
+    if (!description || !(value > 0) || !$("#expenseDate").value) return;
+    finance.expenses.push({ id:newId(), description:description.charAt(0).toUpperCase() + description.slice(1),
+      value:Math.round(value * 100) / 100, category:$("#expenseCategory").value,
+      date:$("#expenseDate").value, created:new Date().toISOString() });
+    $("#expenseDescription").value = ""; $("#expenseValue").value = "";
+    saveFinance(); renderFinance();
+  });
+  $("#billForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var description = $("#billDescription").value.trim();
+    var value = Number(String($("#billValue").value).replace(",", "."));
+    if (!description || !(value > 0) || !$("#billDue").value) return;
+    finance.bills.push({ id:newId(), description:description.charAt(0).toUpperCase() + description.slice(1),
+      value:Math.round(value * 100) / 100, due:$("#billDue").value, paid:false });
+    $("#billDescription").value = ""; $("#billValue").value = "";
+    saveFinance(); renderFinance();
+  });
+  $("#expenseDate").value = todayKey();
+  $("#billDue").value = todayKey();
+
+  var market = load("marcia.mercado.v1", []);
+  if (!Array.isArray(market)) market = [];
+  var marketCategories = {
+    hortifruti:"Hortifruti", carnes:"Carnes", limpeza:"Limpeza", higiene:"Higiene", outros:"Outros"
+  };
+  var marketCategoryOrder = ["hortifruti", "carnes", "limpeza", "higiene", "outros"];
+  var frequentItems = [
+    { name:"Arroz", quantity:"1 pacote", category:"outros" },
+    { name:"Feijão", quantity:"1 pacote", category:"outros" },
+    { name:"Café", quantity:"1 pacote", category:"outros" },
+    { name:"Leite", quantity:"2 caixas", category:"outros" },
+    { name:"Ovos", quantity:"1 dúzia", category:"outros" },
+    { name:"Pão", quantity:"1 pacote", category:"outros" },
+    { name:"Banana", quantity:"1 dúzia", category:"hortifruti" },
+    { name:"Tomate", quantity:"500 g", category:"hortifruti" },
+    { name:"Frango", quantity:"1 kg", category:"carnes" },
+    { name:"Carne moída", quantity:"500 g", category:"carnes" },
+    { name:"Detergente", quantity:"1", category:"limpeza" },
+    { name:"Papel higiênico", quantity:"1 pacote", category:"higiene" }
+  ];
+  function saveMarket(){ save("marcia.mercado.v1", market); }
+  function addMarketItem(name, quantity, category){
+    name = String(name || "").trim();
+    if (!name) return;
+    name = name.charAt(0).toUpperCase() + name.slice(1);
+    quantity = String(quantity || "").trim() || "1";
+    if (!marketCategories[category]) category = "outros";
+    var existing = null;
+    market.forEach(function(item){
+      if (!item.bought && item.category === category &&
+          item.name.toLocaleLowerCase("pt-BR") === name.toLocaleLowerCase("pt-BR")) existing = item;
+    });
+    if (existing){
+      var oldNumber = Number(String(existing.quantity).replace(",", "."));
+      var newNumber = Number(String(quantity).replace(",", "."));
+      if (isFinite(oldNumber) && isFinite(newNumber) &&
+          String(existing.quantity).trim() === String(oldNumber) &&
+          String(quantity).trim() === String(newNumber)){
+        existing.quantity = String(oldNumber + newNumber);
+      } else if (existing.quantity !== quantity) {
+        existing.quantity += " + " + quantity;
+      }
+    } else {
+      market.push({ id:newId(), name:name, quantity:quantity, category:category, bought:false });
+    }
+    saveMarket(); renderMarket();
+  }
+  function renderMarket(){
+    var quick = $("#marketQuick"); quick.innerHTML = "";
+    frequentItems.forEach(function(item){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = "+ " + item.name;
+      b.setAttribute("aria-label", "Adicionar " + item.name + " à lista");
+      b.addEventListener("click", function(){ addMarketItem(item.name, item.quantity, item.category); });
+      quick.appendChild(b);
+    });
+
+    var box = $("#marketList"); box.innerHTML = "";
+    market.sort(function(a,b){
+      if (!!a.bought !== !!b.bought) return a.bought ? 1 : -1;
+      var byCategory = marketCategoryOrder.indexOf(a.category) - marketCategoryOrder.indexOf(b.category);
+      return byCategory || a.name.localeCompare(b.name, "pt-BR");
+    });
+    if (!market.length){
+      emptyList(box, "Lista vazia. Anota o que falta em casa ou toca num item frequente aqui em cima.");
+    } else {
+      var pending = market.filter(function(x){ return !x.bought; }).length;
+      var summary = document.createElement("p"); summary.className = "empty";
+      summary.textContent = pending === 0 ? "Tudo comprado, Marcia. Lista completa." :
+        pending === 1 ? "Falta 1 item pra comprar." : "Faltam " + pending + " itens pra comprar.";
+      box.appendChild(summary);
+      var ul = document.createElement("ul"); ul.className = "item-list";
+      market.forEach(function(item){
+        var li = document.createElement("li");
+        if (item.bought) li.className = "done";
+        li.appendChild(checkButton(!!item.bought, (item.bought ? "Desmarcar comprado " : "Marcar como comprado ") + item.name, function(){
+          item.bought = !item.bought; saveMarket(); renderMarket();
+        }));
+        li.appendChild(textSpan("when", marketCategories[item.category] || "Outros"));
+        var t = textSpan("t", item.name);
+        var meta = document.createElement("span"); meta.className = "meta";
+        meta.textContent = "Quantidade: " + (item.quantity || "1");
+        t.appendChild(meta); li.appendChild(t);
+        li.appendChild(deleteButton("Apagar " + item.name + " da lista", function(){
+          market = market.filter(function(x){ return x.id !== item.id; });
+          saveMarket(); renderMarket();
+        }));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+    $("#marketClearBought").disabled = !market.some(function(x){ return x.bought; });
+  }
+  $("#marketForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    addMarketItem($("#marketItem").value, $("#marketQuantity").value, $("#marketCategory").value);
+    $("#marketItem").value = ""; $("#marketQuantity").value = "";
+    $("#marketItem").focus();
+  });
+  $("#marketClearBought").addEventListener("click", function(){
+    market = market.filter(function(x){ return !x.bought; });
+    saveMarket(); renderMarket();
+  });
+
   /* ---------- sugestão da Aurora ---------- */
   var suggestions = [
-    { text: "Pausa de respiração em 5 min para foco", sheet: "sheetBreath" },
+    { text: "Pausa de respiração em 5 min para foco", sheet: "sheetHealth" },
     { text: "Estuda 15 minutinhos de uma matéria hoje", sheet: "sheetStudy" },
-    { text: "Bebe um copo de água e marca no Meu dia", sheet: "sheetDay" },
+    { text: "Bebe um copo de água e marca em Saúde", sheet: "sheetDay" },
     { text: "Olha tua agenda e escolhe a próxima coisinha", sheet: "sheetAgenda" },
-    { text: "Ouve uma música calma pra descansar a cabeça", sheet: "sheetMusic" }
+    { text: "Ouve uma música calma pra descansar a cabeça", sheet: "sheetMusic" },
+    { text: "Confere tuas contas e anota os gastos de hoje", sheet: "sheetFinance" },
+    { text: "Anota o que falta na lista de supermercado", sheet: "sheetMarket" }
   ];
   var suggestIx = new Date().getHours() % suggestions.length;
   function renderSuggestion(){ $("#suggestText").textContent = suggestions[suggestIx].text; }
@@ -2109,6 +2683,9 @@
 
   renderAll();
   renderStudy();
+  renderHealth();
+  renderFinance();
+  renderMarket();
   renderSuggestion();
   tickHome();
   setInterval(tickHome, 30000);
