@@ -1,7 +1,7 @@
 /* Service worker simples: guarda a casca do app para abrir offline.
    A conversa e as configurações ficam no localStorage do aparelho. */
-var CACHE = "marcia-pwa-v4";
-var ASSETS = ["./", "./index.html", "./config.js", "./acesso.js", "./persistencia.js", "./manifest.webmanifest", "./icon.svg"];
+var CACHE = "marcia-pwa-v5";
+var ASSETS = ["./", "./index.html", "./config.js", "./acesso.js", "./instalar.js", "./persistencia.js", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); }).then(function(){ return self.skipWaiting(); }));
 });

@@ -21,7 +21,7 @@
       var btn = document.createElement("button");
       btn.textContent = "Entrar para testar";
       btn.style.cssText = "width:100%;padding:14px;border:0;border-radius:999px;background:linear-gradient(145deg,#7db1da,#5b93c4);color:#fff;font-size:16px;font-weight:700;cursor:pointer";
-      btn.onclick = function(){ ov.remove(); };
+      btn.onclick = function(){ ov.remove(); if (window.MARCIA_MOSTRAR_INSTALACAO) window.MARCIA_MOSTRAR_INSTALACAO(); };
       inner.appendChild(btn);
     } else {
       p.textContent = "Este cantinho é só teu. Digita o teu código de acesso pra entrar.";
@@ -38,6 +38,7 @@
         if (input.value.trim() === String(cfg.codigoAcesso)) {
           try { sessionStorage.setItem("marcia.acesso.ok","1"); } catch(e) {}
           ov.remove();
+          if (window.MARCIA_MOSTRAR_INSTALACAO) window.MARCIA_MOSTRAR_INSTALACAO();
         } else {
           erro.textContent = "Esse código não é o teu. Tenta de novo, sem pressa.";
           input.value = ""; input.focus();
