@@ -1,14 +1,14 @@
 {
   "name": "Marcia — tua assistente",
   "short_name": "Marcia",
-  "description": "Despertador, conversa e organização do dia, feitos pelo Marcelo para a Marcia.",
+  "description": "Aurora, tua assistente: conversa, calendário, agenda, despertador, estudos e cuidado do dia, feitos pelo Marcelo para a Marcia.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1d1119",
-  "theme_color": "#5b2a4a",
+  "background_color": "#a9bfd1",
+  "theme_color": "#7e9ab2",
   "icons": [
     {
       "src": "icon.svg",
