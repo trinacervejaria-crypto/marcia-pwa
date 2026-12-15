@@ -394,6 +394,39 @@
   .music-link small{display:block; color:var(--muted); font-weight:500; margin-top:2px}
   .sheet h2{font-family:"Public Sans",system-ui,sans-serif; font-weight:800}
 
+  /* personal stylist */
+  .stylist-photo{border:2px dashed #8fa9bf; border-radius:24px; background:rgba(255,255,255,.55);
+    min-height:210px; display:grid; place-items:center; overflow:hidden; text-align:center; padding:14px}
+  .stylist-photo img{max-width:100%; max-height:340px; border-radius:18px; display:block; object-fit:contain}
+  .stylist-photo .hint{color:var(--muted); line-height:1.5; margin:0}
+  .stylist-photo .hint strong{color:#3d5a73; display:block; font-size:1.02rem; margin-bottom:4px}
+  .occasion-chips{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0}
+  .occasion-chips button{border:0; border-radius:999px; padding:9px 15px; font-weight:700; min-height:42px;
+    background:#fff; color:#3d5a73; box-shadow:0 4px 10px rgba(70,95,120,.15)}
+  .occasion-chips button.sel{background:linear-gradient(145deg,#cdc2e8,#beb2de); color:#22303c}
+  .swatches{display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 4px}
+  .swatch{text-align:center; width:64px}
+  .swatch i{display:block; width:52px; height:52px; margin:0 auto 5px; border-radius:18px;
+    border:2px solid rgba(255,255,255,.8); box-shadow:var(--soft)}
+  .swatch span{font-size:.78rem; font-weight:700; color:#3d5a73; line-height:1.25; display:block}
+  .stylist-note{background:rgba(255,255,255,.65); border-radius:18px; padding:12px 14px; line-height:1.55;
+    color:#3d5a73; font-size:.92rem; margin:14px 0}
+  .stylist-result{background:#fff; border-radius:20px; padding:14px 16px; margin-top:14px; line-height:1.6;
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.8), 0 6px 14px rgba(70,95,120,.16)}
+  .stylist-result h3{margin:0 0 6px; font-size:1.05rem; color:#3d5a73}
+  .stylist-result p{margin:0 0 8px}
+  .stylist-result p:last-child{margin-bottom:0}
+  .trend-card{background:linear-gradient(150deg,#bcd2e4,#aec7dc); border-radius:20px; padding:14px 16px;
+    margin-top:10px; box-shadow:var(--soft); line-height:1.55}
+  .trend-card:nth-child(odd){background:linear-gradient(150deg,#b3dedb,#9fd3d2)}
+  .trend-card h3{margin:0 0 4px; font-size:1rem; color:#22303c}
+  .trend-card p{margin:0}
+  .look-history{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px}
+  .look-item{background:#fff; border-radius:18px; padding:8px; box-shadow:0 4px 10px rgba(70,95,120,.14)}
+  .look-item img{width:100%; aspect-ratio:.85; object-fit:cover; border-radius:12px; display:block}
+  .look-item small{display:block; color:var(--muted); font-weight:700; margin-top:6px; line-height:1.35}
+  .look-item button{border:0; background:none; color:#5b93c4; font-weight:800; padding:4px 0 0; min-height:32px}
+
 </style>
 </head>
 <body>
@@ -481,6 +514,10 @@
       <button class="tile mint" data-open-sheet="sheetBreath">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v7M12 10c-1.8 0-2.6 1.2-3.4 3C7.7 15 6.4 15.6 5.2 16.4 4 17.2 3.6 18.6 4 20c.3 1.1 1.4 1.7 2.7 1.5 1.6-.3 3-1.3 3.9-2.7.7-1.1 1-2.4 1.4-3.8M12 10c1.8 0 2.6 1.2 3.4 3 .9 2 2.2 2.6 3.4 3.4 1.2.8 1.6 2.2 1.2 3.6-.3 1.1-1.4 1.7-2.7 1.5-1.6-.3-3-1.3-3.9-2.7-.7-1.1-1-2.4-1.4-3.8"/></svg>
         Respirar
+      </button>
+      <button class="tile blue" data-open-sheet="sheetStylist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.2a2.1 2.1 0 1 1 2.1-2.1c0 1.2-2.1 1.4-2.1 2.9v1.2" fill="none"/><path d="M12 9.2 3.4 16.2a1.6 1.6 0 0 0 1 2.8h15.2a1.6 1.6 0 0 0 1-2.8L12 9.2Z" fill="currentColor" stroke="none" opacity=".95"/></svg>
+        Personal stylist
       </button>
     </nav>
 
@@ -693,6 +730,42 @@
     <button data-mood="mais ou menos">Mais ou menos</button>
     <button data-mood="cansada">Cansada</button>
   </div>
+</section>
+
+<section class="sheet" id="sheetStylist" role="dialog" aria-modal="true" aria-label="Personal stylist" hidden>
+  <div class="grab"></div>
+  <button class="sheet-close" data-close aria-label="Fechar">✕</button>
+  <h2>Personal stylist</h2>
+  <p class="sub">Manda uma foto de como tu estás vestida, Marcia, que eu olho as cores do look e te dou meu pitaco com carinho.</p>
+  <div class="stylist-photo" id="stylistPhotoBox">
+    <p class="hint"><strong>Foto do teu look</strong>Toca no botão abaixo pra tirar uma foto ou escolher da galeria.</p>
+  </div>
+  <input type="file" id="stylistFile" accept="image/*" capture="environment" hidden />
+  <div class="btn-row" style="margin-top:12px">
+    <button class="btn" id="stylistPick" type="button">Enviar foto do look</button>
+  </div>
+  <div class="swatches" id="stylistSwatches" aria-label="Cores predominantes do look"></div>
+  <p class="sub" style="margin:12px 0 0">Pra qual ocasião?</p>
+  <div class="occasion-chips" id="occasionChips">
+    <button type="button" data-occasion="trabalho">Trabalho</button>
+    <button type="button" data-occasion="passeio" class="sel">Passeio</button>
+    <button type="button" data-occasion="festa">Festa</button>
+    <button type="button" data-occasion="entrevista">Entrevista / concurso</button>
+  </div>
+  <div class="btn-row">
+    <button class="btn" id="stylistEval" type="button">Avaliar meu look</button>
+  </div>
+  <div id="stylistResult"></div>
+  <p class="stylist-note">Um segredinho, Marcia: por enquanto eu avalio as cores da foto aqui mesmo no teu aparelho e junto com dicas de moda. A avaliação completa, com inteligência artificial olhando cada peça do look, chega na próxima etapa, quando o aplicativo tiver servidor. Tua foto não sai do teu celular.</p>
+  <h2 style="margin-top:24px">Tendências e moda</h2>
+  <p class="sub">Dicas pra tu montares teus looks com o que já tens no guarda-roupa.</p>
+  <div id="trendList"></div>
+  <div class="btn-row" style="margin-top:12px">
+    <button class="btn ghost" id="trendNext" type="button">Ver outras dicas</button>
+  </div>
+  <h2 style="margin-top:24px">Meus looks</h2>
+  <p class="sub">Os looks que tu já avaliaste, guardados aqui no teu aparelho.</p>
+  <div id="lookHistory"></div>
 </section>
 
 <section class="sheet" id="sheetSettings" role="dialog" aria-modal="true" aria-label="Ajustes" hidden>
@@ -1863,6 +1936,176 @@
     renderSuggestion();
   });
   $("#suggestOpen").addEventListener("click", function(){ openSheet(suggestions[suggestIx].sheet); });
+
+/* ---------- personal stylist ---------- */
+  var stylistPhoto = null, stylistThumb = null, stylistColors = [], stylistOccasion = "passeio";
+  var trendTips = [
+    { t: "Cores da estação", p: "Azul suave, menta e lilás estão em alta e combinam com jeans, branco e bege. Um ponto de cor já levanta o look inteiro." },
+    { t: "Terceira peça", p: "Um colete, camisa aberta ou casaquinho por cima transforma o básico em look pensado, sem esforço." },
+    { t: "Monocromático chique", p: "Vestir tons parecidos da cabeça aos pés alonga a silhueta e passa elegância. Varia a textura pra não ficar sem graça." },
+    { t: "Cinto marca a cintura", p: "Um cinto na cintura organiza vestido e blusa soltinha na hora. Funciona com calça, saia e vestido." },
+    { t: "Tênis branco vai com tudo", p: "Tênis branco limpinho combina com vestido, alfaiataria e jeans. É o curinga do guarda-roupa." },
+    { t: "Acessório dourado", p: "Brinco ou colar dourado esquenta looks de cores frias, como azul e cinza, e dá acabamento." },
+    { t: "Cuida das peças", p: "Lava roupa colorida do avesso e seca na sombra: a cor dura muito mais e o look parece novo por mais tempo." },
+    { t: "Prova do espelho", p: "Antes de sair, olha o look inteiro no espelho e tira um acessório. Quase sempre, menos é mais." },
+    { t: "Jeans reto, clássico", p: "A calça jeans de corte reto voltou com tudo: combina com camisa, camiseta e blazer, do passeio ao trabalho." }
+  ];
+  var trendIx = new Date().getDate() % trendTips.length;
+  function renderTrends(){
+    var html = "";
+    for (var i = 0; i < 3; i++){
+      var tip = trendTips[(trendIx + i) % trendTips.length];
+      html += '<div class="trend-card"><h3>' + tip.t + '</h3><p>' + tip.p + '</p></div>';
+    }
+    $("#trendList").innerHTML = html;
+  }
+  $("#trendNext").addEventListener("click", function(){
+    trendIx = (trendIx + 3) % trendTips.length; renderTrends();
+  });
+
+  function loadLooks(){ return load("marcia.looks.v1", []); }
+  function saveLooks(looks){
+    while (looks.length){
+      try { localStorage.setItem("marcia.looks.v1", JSON.stringify(looks)); return; }
+      catch(e){ looks.pop(); }
+    }
+  }
+  function renderLooks(){
+    var looks = loadLooks(), box = $("#lookHistory");
+    if (!looks.length){ box.innerHTML = '<p class="sub">Nenhum look avaliado ainda. O primeiro vai ficar guardado aqui.</p>'; return; }
+    box.innerHTML = '<div class="look-history">' + looks.map(function(l, i){
+      return '<div class="look-item"><img alt="Look avaliado" src="' + l.thumb + '" />' +
+        '<small>' + l.date + '<br>' + l.occasionLabel + '</small>' +
+        '<button type="button" data-del-look="' + i + '">Apagar</button></div>';
+    }).join("") + '</div>';
+    $$("[data-del-look]", box).forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var arr = loadLooks(); arr.splice(Number(btn.getAttribute("data-del-look")), 1);
+        saveLooks(arr); renderLooks();
+      });
+    });
+  }
+
+  function colorName(r, g, b){
+    var mx = Math.max(r,g,b), mn = Math.min(r,g,b), d = mx - mn;
+    var l = (mx + mn) / 510, sat = d === 0 ? 0 : d / (255 - Math.abs(mx + mn - 255));
+    if (l > .92) return "branco";
+    if (l < .10) return "preto";
+    if (sat < .14) return l > .62 ? "cinza claro" : (l > .34 ? "cinza" : "grafite");
+    var h;
+    if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4;
+    h = (h * 60 + 360) % 360;
+    var base = h < 15 ? "vermelho" : h < 45 ? "laranja" : h < 70 ? "amarelo" : h < 160 ? "verde" :
+      h < 200 ? "azul-esverdeado" : h < 255 ? "azul" : h < 290 ? "lilás" : h < 335 ? "rosa" : "vermelho";
+    if (base === "laranja" && l < .45) return "marrom";
+    if (base === "amarelo" && l < .42) return "mostarda";
+    if (base === "rosa" && l > .78) return "rosa claro";
+    if (base === "azul" && l > .72) return "azul claro";
+    if (base === "azul" && l < .30) return "azul-marinho";
+    if (base === "verde" && l > .70) return "menta";
+    return base;
+  }
+  function extractColors(img){
+    var c = document.createElement("canvas"); c.width = 90; c.height = 90;
+    var ctx = c.getContext("2d");
+    var side = Math.min(img.naturalWidth, img.naturalHeight);
+    ctx.drawImage(img, (img.naturalWidth - side) / 2, img.naturalHeight * .08, side, Math.min(side, img.naturalHeight * .92), 0, 0, 90, 90);
+    var data = ctx.getImageData(0, 0, 90, 90).data, buckets = {}, total = 0;
+    for (var i = 0; i < data.length; i += 16){
+      var r = data[i], g = data[i+1], b = data[i+2];
+      var key = Math.round(r/36) + "," + Math.round(g/36) + "," + Math.round(b/36);
+      if (!buckets[key]) buckets[key] = { r:0, g:0, b:0, n:0 };
+      buckets[key].r += r; buckets[key].g += g; buckets[key].b += b; buckets[key].n++; total++;
+    }
+    var sorted = Object.keys(buckets).map(function(k){ return buckets[k]; })
+      .sort(function(a,b){ return b.n - a.n; });
+    var picked = [];
+    sorted.forEach(function(bk){
+      if (picked.length >= 5) return;
+      var r = Math.round(bk.r/bk.n), g = Math.round(bk.g/bk.n), b = Math.round(bk.b/bk.n);
+      var far = picked.every(function(p){
+        return Math.abs(p.r-r) + Math.abs(p.g-g) + Math.abs(p.b-b) > 110;
+      });
+      if (far) picked.push({ r:r, g:g, b:b, pct: Math.round(bk.n/total*100), name: colorName(r,g,b) });
+    });
+    return picked;
+  }
+  function renderSwatches(){
+    $("#stylistSwatches").innerHTML = stylistColors.map(function(c){
+      return '<div class="swatch"><i style="background:rgb(' + c.r + ',' + c.g + ',' + c.b + ')"></i>' +
+        '<span>' + c.name + '<br>' + c.pct + '%</span></div>';
+    }).join("");
+  }
+  $("#stylistPick").addEventListener("click", function(){ $("#stylistFile").click(); });
+  $("#stylistFile").addEventListener("change", function(e){
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        function scaled(maxSide, quality){
+          var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+          var c = document.createElement("canvas");
+          c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          return c.toDataURL("image/jpeg", quality);
+        }
+        stylistPhoto = scaled(900, .85);
+        stylistThumb = scaled(320, .75);
+        stylistColors = extractColors(img);
+        $("#stylistPhotoBox").innerHTML = '<img alt="Foto do teu look" src="' + stylistPhoto + '" />';
+        renderSwatches();
+        $("#stylistResult").innerHTML = "";
+        toast("Foto recebida, Marcia. Agora toca em Avaliar meu look.");
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  });
+  $$("#occasionChips button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      $$("#occasionChips button").forEach(function(b){ b.classList.remove("sel"); });
+      btn.classList.add("sel");
+      stylistOccasion = btn.getAttribute("data-occasion");
+    });
+  });
+  var occasionTips = {
+    trabalho: { label: "Trabalho", tip: "Pro trabalho, essa paleta passa confiança. Se quiseres deixar mais formal, joga um blazer ou camisa estruturada por cima e fecha com sapato fechado." },
+    passeio: { label: "Passeio", tip: "Pro passeio, o look pede leveza: um tênis confortável e um acessório divertido deixam tudo com cara de dia gostoso." },
+    festa: { label: "Festa", tip: "Pra festa, vale subir o brilho: um acessório dourado, batom mais marcado ou um ponto de cor forte fazem o look aparecer nas fotos." },
+    entrevista: { label: "Entrevista / concurso", tip: "Pra entrevista ou prova de concurso, sobriedade ganha: cores neutras, roupa bem passada e nada que distraia. Tu és o destaque, não a roupa." }
+  };
+  $("#stylistEval").addEventListener("click", function(){
+    if (!stylistPhoto){ toast("Primeiro manda a foto do look, Marcia."); return; }
+    var names = stylistColors.map(function(c){ return c.name; });
+    var neutrals = ["branco","preto","cinza","cinza claro","grafite","marrom","azul-marinho","bege"];
+    var neutralCount = names.filter(function(n){ return neutrals.indexOf(n) >= 0; }).length;
+    var vivid = names.length - neutralCount;
+    var harmony = vivid === 0
+      ? "Paleta toda neutra: chique e segura, combina com qualquer acessório. Se quiseres um toque de vida, um ponto de cor no sapato, bolsa ou batom resolve."
+      : vivid === 1
+      ? "Um ponto de cor sobre base neutra: é a fórmula mais certeira da moda, Marcia. O look fica interessante sem brigar."
+      : "Cores vivas conversando: look com personalidade. Pra não pesar, deixa uma cor mandar e as outras só acompanharem nos detalhes.";
+    var trend = trendTips[new Date().getDate() % trendTips.length];
+    var occ = occasionTips[stylistOccasion];
+    $("#stylistResult").innerHTML =
+      '<div class="stylist-result"><h3>Meu pitaco, Marcia</h3>' +
+      '<p>As cores que mandam no teu look são <strong>' + names.slice(0,3).join(", ") + '</strong>.</p>' +
+      '<p>' + harmony + '</p><p>' + occ.tip + '</p>' +
+      '<p><strong>Tendência pra ti:</strong> ' + trend.p + '</p>' +
+      '<p>Confiança é o melhor acessório. Arrasa!</p></div>';
+    var looks = loadLooks();
+    looks.unshift({
+      thumb: stylistThumb, occasion: stylistOccasion, occasionLabel: occ.label,
+      date: new Date().toLocaleDateString("pt-BR"), colors: names
+    });
+    saveLooks(looks.slice(0, 12));
+    renderLooks();
+  });
+  renderTrends();
+  renderLooks();
 
   renderAll();
   renderStudy();
